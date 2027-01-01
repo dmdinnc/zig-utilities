@@ -5,7 +5,7 @@
     </div>
     
     <div class="converter-section">
-        <div class="upload-area" id="upload-area">
+        <div class="upload-area" id="upload-area" role="button" tabindex="0">
             <div class="upload-content">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -19,10 +19,10 @@
             <input type="file" id="file-input" accept="image/*" hidden>
         </div>
         
-        <div class="image-preview" id="image-preview" style="display: none;">
+        <div class="zg-panel image-preview" id="image-preview" style="display: none;">
             <div class="preview-header">
                 <h4>Original Image</h4>
-                <button id="remove-image" class="remove-btn" title="Remove image">×</button>
+                <button id="remove-image" class="zg-btn zg-btn--secondary zg-btn--sm remove-btn" title="Remove image">×</button>
             </div>
             <img id="preview-img" alt="Preview">
             <div class="image-info">
@@ -33,7 +33,7 @@
         </div>
     </div>
     
-    <div class="conversion-controls" id="conversion-controls" style="display: none;">
+    <div class="zg-panel conversion-controls" id="conversion-controls" style="display: none;">
         <div class="format-selection">
             <h4>Convert to:</h4>
             <div class="format-buttons">
@@ -58,16 +58,16 @@
         <div class="quality-control" id="quality-control" style="display: none;">
             <h4>Quality Settings</h4>
             <div class="quality-slider">
-                <label for="quality-range">Quality: <span id="quality-value">90</span>%</label>
+                <label for="quality-range">Quality: <span id="quality-value" class="mono-data">90</span>%</label>
                 <input type="range" id="quality-range" min="10" max="100" value="90" step="5">
             </div>
         </div>
     </div>
     
-    <div class="conversion-result" id="conversion-result" style="display: none;">
+    <div class="zg-panel conversion-result" id="conversion-result" style="display: none;">
         <div class="result-header">
             <h4>Converted Image</h4>
-            <div class="size-comparison">
+            <div class="size-comparison mono-data">
                 <span id="original-size-display"></span>
                 <span class="arrow">→</span>
                 <span id="converted-size-display"></span>
@@ -78,7 +78,7 @@
             <img id="result-img" alt="Converted image">
         </div>
         <div class="result-actions">
-            <button id="download-btn" class="action-btn">
+            <button id="download-btn" class="zg-btn zg-btn--primary zg-btn--md action-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="7,10 12,15 17,10"/>
@@ -86,7 +86,7 @@
                 </svg>
                 Download
             </button>
-            <button id="convert-another" class="action-btn secondary">Convert Another</button>
+            <button id="convert-another" class="zg-btn zg-btn--secondary zg-btn--md action-btn secondary">Convert Another</button>
         </div>
     </div>
     
