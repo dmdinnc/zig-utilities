@@ -34,54 +34,9 @@ function initializeImageConverter() {
     }
 
     // Show notification
+    // Show a status message with the site's shared toast (styles.css)
     function showNotification(message, type = 'info') {
-        const existingNotification = document.querySelector('.image-notification');
-        if (existingNotification) {
-            existingNotification.remove();
-        }
-
-        const notification = document.createElement('div');
-        notification.className = `image-notification ${type}`;
-        notification.textContent = message;
-        
-        notification.style.cssText = `
-            position: fixed;
-            top: 80px;
-            right: 20px;
-            padding: 12px 20px;
-            border-radius: 4px;
-            color: white;
-            font-family: 'Roboto', sans-serif;
-            font-weight: 500;
-            font-size: 0.9rem;
-            z-index: 10000;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
-            transform: translateX(100%);
-        `;
-
-        const colors = {
-            success: '#4CAF50',
-            error: '#f44336',
-            warning: '#ff9800',
-            info: '#2196F3'
-        };
-        notification.style.backgroundColor = colors[type] || colors.info;
-
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-            notification.style.transform = 'translateX(0)';
-        }, 10);
-
-        setTimeout(() => {
-            notification.style.transform = 'translateX(100%)';
-            setTimeout(() => {
-                if (notification.parentNode) {
-                    notification.remove();
-                }
-            }, 300);
-        }, 3000);
+        window.zigsToast(message, type);
     }
 
     // Handle file selection
@@ -163,10 +118,10 @@ function initializeImageConverter() {
                 const reduction = ((originalSize - convertedSize) / originalSize * 100);
                 if (reduction > 0) {
                     sizeReduction.textContent = `(-${reduction.toFixed(1)}%)`;
-                    sizeReduction.style.color = 'var(--genomic-green)';
+                    sizeReduction.style.color = 'var(--ok)';
                 } else {
                     sizeReduction.textContent = `(+${Math.abs(reduction).toFixed(1)}%)`;
-                    sizeReduction.style.color = 'var(--pyroman-flame)';
+                    sizeReduction.style.color = 'var(--hazard)';
                 }
 
                 // Setup download
@@ -191,6 +146,12 @@ function initializeImageConverter() {
 
     // Event listeners
     uploadArea.addEventListener('click', () => fileInput.click());
+    uploadArea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            fileInput.click();
+        }
+    });
     uploadArea.addEventListener('dragover', (e) => {
         e.preventDefault();
         uploadArea.classList.add('dragover');

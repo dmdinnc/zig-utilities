@@ -14,11 +14,11 @@
                     <div class="control-group">
                         <label for="hex-radius">Board Radius:</label>
                         <input type="range" id="hex-radius" min="1" max="8" value="3">
-                        <span id="radius-value">3</span>
+                        <span id="radius-value" class="value-readout">3</span>
                     </div>
                     
                     <!-- Control Panel Tabs -->
-                    <div class="control-tabs">
+                    <div class="control-tabs" role="tablist">
                         <button class="control-tab active" data-control-tab="colors">Colors</button>
                         <button class="control-tab" data-control-tab="lines">Lines</button>
                         <button class="control-tab" data-control-tab="background">Background</button>
@@ -114,7 +114,7 @@
                         <div class="control-group">
                             <label for="line-width">Line Width:</label>
                             <input type="range" id="line-width" min="1" max="5" value="2">
-                            <span id="line-width-value">2</span>
+                            <span id="line-width-value" class="value-readout">2</span>
                         </div>
                     </div>
                     
@@ -155,7 +155,7 @@
                             
                             <label for="hexagon-stroke-width">Hexagon Stroke Width:</label>
                             <input type="range" id="hexagon-stroke-width" min="1" max="8" value="1">
-                            <span id="hexagon-stroke-width-value">1</span>
+                            <span id="hexagon-stroke-width-value" class="value-readout">1</span>
                         </div>
                     </div>
                     
@@ -165,8 +165,8 @@
                     </div>
                     
                     <div class="control-group">
-                        <button id="clear-board" class="btn-secondary">Clear Board</button>
-                        <button id="export-board" class="btn-primary">Export as PNG</button>
+                        <button id="clear-board" class="zg-btn zg-btn--danger zg-btn--md btn-secondary">Clear Board</button>
+                        <button id="export-board" class="zg-btn zg-btn--primary zg-btn--md btn-primary">Export as PNG</button>
                     </div>
                 </div>
                 

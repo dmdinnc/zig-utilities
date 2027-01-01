@@ -15,11 +15,11 @@
                     <div class="control-group">
                         <label for="hex-designer-radius">Board Radius:</label>
                         <input type="range" id="hex-designer-radius" min="1" max="8" value="3">
-                        <span id="hex-designer-radius-value">3</span>
+                        <span id="hex-designer-radius-value" class="value-readout">3</span>
                     </div>
                     
                     <!-- Control Panel Tabs -->
-                    <div class="control-tabs">
+                    <div class="control-tabs" role="tablist">
                         <button class="control-tab active" data-control-tab="colors">Colors</button>
                         <button class="control-tab" data-control-tab="lines">Lines</button>
                     </div>
@@ -114,7 +114,7 @@
                         <div class="control-group">
                             <label for="hex-designer-line-width">Line Width:</label>
                             <input type="range" id="hex-designer-line-width" min="1" max="5" value="2">
-                            <span id="hex-designer-line-width-value">2</span>
+                            <span id="hex-designer-line-width-value" class="value-readout">2</span>
                         </div>
                     </div>
                     
@@ -124,8 +124,8 @@
                     </div>
                     
                     <div class="control-group">
-                        <button id="hex-designer-clear-board" class="btn-secondary">Clear Board</button>
-                        <button id="hex-designer-export-board" class="btn-primary">Export as PNG</button>
+                        <button id="hex-designer-clear-board" class="zg-btn zg-btn--danger zg-btn--md btn-secondary">Clear Board</button>
+                        <button id="hex-designer-export-board" class="zg-btn zg-btn--primary zg-btn--md btn-primary">Export as PNG</button>
                     </div>
                 </div>
                 

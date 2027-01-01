@@ -1,0 +1,69 @@
+/* Zigs tokens, generated from the Zigs design system tokens.json (v1).
+   Safety (dark) is the default; Drafting paper (light) applies under [data-theme="light"]. */
+:root {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: Barlow, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-0: 0px;
+  --radius-1: 2px;
+  --radius-full: 9999px;
+  --stroke-hair: 1px;
+  --stroke-rule: 2px;
+  --stroke-heavy: 4px;
+}
+
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a1a;
+  --surface-raised: #222222;
+  --surface-sunken: #141414;
+  --steel: #333333;
+  --ink: #f2f2f2;
+  --ink-muted: #b3b3b3;
+  --ink-on-steel: #f2f2f2;
+  --line: #3d3d3d;
+  --line-strong: #7a7a7a;
+  --grid: rgba(255, 212, 0, 0.07);
+  --signal: #ffd400;
+  --on-signal: #1a1a1a;
+  --signal-text: #ffd400;
+  --hazard: #ff6a2b;
+  --on-hazard: #1a1a1a;
+  --ok: #5ec8ff;
+  --danger: #ff5a5a;
+  --on-danger: #1a1a1a;
+  --focus: #ffd400;
+  --shadow-focus: 0 0 0 2px #1a1a1a, 0 0 0 4px #ffd400;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --surface: #f7f7f4;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eeeee8;
+  --steel: #333333;
+  --ink: #1a1a1a;
+  --ink-muted: #555550;
+  --ink-on-steel: #f2f2f2;
+  --line: #d6d6cf;
+  --line-strong: #8a8a80;
+  --grid: rgba(26, 26, 26, 0.07);
+  --signal: #ffd400;
+  --on-signal: #1a1a1a;
+  --signal-text: #7a5c00;
+  --hazard: #c2410c;
+  --on-hazard: #ffffff;
+  --ok: #0b6aa8;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --focus: #1a1a1a;
+  --shadow-focus: 0 0 0 2px #f7f7f4, 0 0 0 4px #1a1a1a;
+}
