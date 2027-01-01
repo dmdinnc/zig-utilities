@@ -8,7 +8,9 @@ function switchTab(targetTab) {
     tabContents.forEach(content => content.classList.remove('active'));
 
     // Add active class to clicked nav link
-    const activeLink = document.querySelector(`[data-tab="${targetTab}"]`);
+    // A loaded utility (utility-*) belongs under the Utilities tab
+    const navTab = targetTab.startsWith('utility-') ? 'utilities' : targetTab;
+    const activeLink = document.querySelector(`[data-tab="${navTab}"]`);
     if (activeLink) {
         activeLink.classList.add('active');
     }
@@ -22,6 +24,28 @@ function switchTab(targetTab) {
     // Update URL hash without scrolling
     history.replaceState(null, null, `#${targetTab}`);
 }
+
+// Status toast shared by every tool; styled in styles.css (.zg-toast)
+let toastTimer = null;
+
+function zigsToast(message, type = 'info') {
+    const existing = document.querySelector('.zg-toast');
+    if (existing) existing.remove();
+    clearTimeout(toastTimer);
+
+    const toast = document.createElement('div');
+    toast.className = `zg-toast zg-toast--${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('is-visible');
+        setTimeout(() => toast.remove(), 200);
+    }, 3000);
+}
+window.zigsToast = zigsToast;
 
 // Tab switching functionality
 document.addEventListener('DOMContentLoaded', function() {
@@ -62,28 +86,31 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize the correct tab on page load
     initializeTab();
 
-    // Theme switching functionality
+    // Theme switching: Safety (dark) is the default, Drafting paper (light) is the alternative.
+    // The theme lives on <html> so the Zigs tokens apply to the whole page.
     const themeToggle = document.getElementById('theme-toggle-checkbox');
-    
+
     function applyTheme(theme) {
-        document.body.setAttribute('data-theme', theme);
-        localStorage.setItem('preferred-theme', theme);
-        
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('zigs-theme', theme);
+
         // Update toggle state
         if (themeToggle) {
             themeToggle.checked = theme === 'light';
         }
     }
 
-    // Load saved theme preference
-    const savedTheme = localStorage.getItem('preferred-theme') || 'light';
-    applyTheme(savedTheme);
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(currentTheme === 'light' ? 'dark' : 'light');
+    }
 
-    // Add theme toggle listener
+    // Load saved theme preference
+    applyTheme(localStorage.getItem('zigs-theme') || 'dark');
+
     if (themeToggle) {
         themeToggle.addEventListener('change', function() {
-            const newTheme = this.checked ? 'light' : 'dark';
-            applyTheme(newTheme);
+            applyTheme(this.checked ? 'light' : 'dark');
         });
     }
 
@@ -143,9 +170,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.addEventListener('keydown', function(e) {
         if (e.ctrlKey && e.key === 't') {
             e.preventDefault();
-            const currentTheme = document.body.getAttribute('data-theme') || 'light';
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            applyTheme(newTheme);
+            toggleTheme();
         }
     });
 
@@ -176,7 +201,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Feature card navigation
     const featureCards = document.querySelectorAll('.feature-card[data-nav-tab]');
     featureCards.forEach(card => {
-        card.addEventListener('click', function() {
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
             const targetTab = this.dataset.navTab;
             const targetNavLink = document.querySelector(`[data-tab="${targetTab}"]`);
             if (targetNavLink) {

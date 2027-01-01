@@ -1,0 +1,114 @@
+/* Zigs components, copied from the Zigs design system (components/bundle.css).
+   The font @import is removed: index.html loads the fonts. Don't edit here; restyle in styles.css. */
+
+/* Zigs components. Every value comes from tokens.css; class prefix zg-. */
+.zg-caps { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Button */
+.zg-btn { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; display: inline-flex; align-items: center; gap: var(--space-2); border-radius: var(--radius-0); border: var(--stroke-rule) solid transparent; cursor: pointer; text-decoration: none; transition: background-color 120ms, border-color 120ms, color 120ms; }
+.zg-btn--md { height: 40px; padding: 0 var(--space-6); }
+.zg-btn--sm { height: 32px; padding: 0 var(--space-3); font-size: 14px; }
+.zg-btn--primary { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.zg-btn--primary:hover { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.zg-btn--secondary { background: transparent; border-color: var(--line-strong); color: var(--ink); }
+.zg-btn--secondary:hover { border-color: var(--ink); }
+.zg-btn--danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.zg-btn--danger:hover { background: var(--danger); color: var(--on-danger); }
+.zg-btn--ghost { background: transparent; color: var(--signal-text); padding-left: 0; padding-right: 0; }
+.zg-btn--ghost:hover { text-decoration: underline; text-decoration-thickness: var(--stroke-rule); text-underline-offset: 4px; }
+.zg-btn:disabled, .zg-btn[aria-disabled="true"] { background: transparent; border-color: var(--line); color: var(--ink-muted); cursor: not-allowed; text-decoration: none; }
+.zg-btn:focus-visible, .zg-tab:focus-visible, .zg-input:focus-visible, .zg-copy:focus-visible { outline: 2px solid transparent; box-shadow: var(--shadow-focus); }
+.zg-btn svg { width: 16px; height: 16px; }
+
+/* Tag */
+.zg-tag { display: inline-flex; align-items: center; gap: var(--space-1); font-family: var(--font-mono); font-size: 13px; line-height: 16px; letter-spacing: 0.02em; padding: 3px var(--space-2); border: var(--stroke-hair) solid var(--line-strong); color: var(--ink); background: var(--surface-raised); white-space: nowrap; }
+.zg-tag--signal { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+.zg-tag--hazard { border-color: var(--hazard); color: var(--hazard); }
+.zg-tag--ok { border-color: var(--ok); color: var(--ok); }
+.zg-tag--danger { border-color: var(--danger); color: var(--danger); }
+.zg-dot { width: 8px; height: 8px; border-radius: var(--radius-full); background: currentColor; }
+
+/* Panel: outlined plate with drawing-style corner ticks */
+.zg-panel { position: relative; background: var(--surface-raised); border: var(--stroke-hair) solid var(--line); padding: var(--space-4); }
+.zg-panel--grid { background-color: var(--surface-raised); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 16px 16px; }
+.zg-panel::before, .zg-panel::after { content: ""; position: absolute; width: 8px; height: 8px; border-color: var(--line-strong); border-style: solid; }
+.zg-panel::before { top: -1px; left: -1px; border-width: var(--stroke-rule) 0 0 var(--stroke-rule); }
+.zg-panel::after { bottom: -1px; right: -1px; border-width: 0 var(--stroke-rule) var(--stroke-rule) 0; }
+.zg-panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-3); }
+.zg-panel__title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 24px; letter-spacing: 0.03em; text-transform: uppercase; }
+.zg-panel__ref { font-family: var(--font-mono); font-size: 13px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+.zg-panel__body { font-size: 16px; line-height: 24px; }
+.zg-panel__body > :first-child { margin-top: 0; } .zg-panel__body > :last-child { margin-bottom: 0; }
+
+/* Callout */
+.zg-callout { border: var(--stroke-rule) solid var(--line-strong); background: var(--surface-raised); }
+.zg-callout__bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); border-bottom: var(--stroke-hair) solid var(--line); }
+.zg-callout__label { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px var(--space-2); background: var(--ink); color: var(--surface); }
+.zg-callout__title { font-weight: 700; }
+.zg-callout__body { padding: var(--space-3) var(--space-4); }
+.zg-callout__body > :first-child { margin-top: 0; } .zg-callout__body > :last-child { margin-bottom: 0; }
+.zg-callout--warn { border-color: var(--hazard); }
+.zg-callout--warn .zg-callout__bar { border-bottom: 0; padding-top: calc(var(--space-2) + 8px); background-image: repeating-linear-gradient(-45deg, var(--signal) 0 8px, var(--on-signal) 8px 16px); background-size: 100% 8px; background-repeat: no-repeat; }
+.zg-callout--warn .zg-callout__label { background: var(--hazard); color: var(--on-hazard); }
+.zg-callout--danger { border-color: var(--danger); }
+.zg-callout--danger .zg-callout__label { background: var(--danger); color: var(--on-danger); }
+.zg-callout--ok { border-color: var(--ok); }
+.zg-callout--ok .zg-callout__label { background: var(--ok); color: var(--surface); }
+
+/* TextField */
+.zg-field { display: grid; gap: var(--space-1); max-width: 360px; }
+.zg-field__label { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+.zg-input { font-family: var(--font-sans); font-size: 16px; line-height: 24px; height: 40px; padding: 0 var(--space-3); border: var(--stroke-rule) solid var(--line-strong); border-radius: var(--radius-0); background: var(--surface-raised); color: var(--ink); width: 100%; box-sizing: border-box; }
+.zg-input--mono { font-family: var(--font-mono); font-size: 14px; }
+.zg-input:hover { border-color: var(--ink-muted); }
+.zg-input::placeholder { color: var(--ink-muted); }
+.zg-field--error .zg-input { border-color: var(--danger); }
+.zg-field__hint { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.zg-field__error { font-size: 14px; line-height: 20px; color: var(--danger); font-weight: 700; }
+
+/* DataTable */
+.zg-table-wrap { overflow-x: auto; border: var(--stroke-hair) solid var(--line); background: var(--surface-raised); }
+.zg-table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; }
+.zg-table th { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; padding: var(--space-3); background: var(--surface-sunken); border-bottom: var(--stroke-rule) solid var(--line-strong); white-space: nowrap; }
+.zg-table td { padding: var(--space-2) var(--space-3); border-bottom: var(--stroke-hair) solid var(--line); vertical-align: top; }
+.zg-table tr:last-child td { border-bottom: 0; }
+.zg-table .zg-num { text-align: right; }
+.zg-table .zg-mono { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+.zg-table tr[aria-selected="true"] td { background: var(--surface-sunken); box-shadow: inset 0 -2px 0 var(--signal); }
+
+/* Readout: a measured number with a dimension line */
+.zg-readout { display: inline-grid; gap: var(--space-1); min-width: 160px; }
+.zg-readout__label { font-family: var(--font-mono); font-size: 13px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); }
+.zg-readout__value { font-family: var(--font-display); font-weight: 700; font-size: 44px; line-height: 44px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.zg-readout__unit { font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--ink-muted); margin-left: var(--space-1); letter-spacing: 0; }
+.zg-readout__dim { display: block; height: 10px; color: var(--hazard); }
+.zg-readout__delta { font-family: var(--font-mono); font-size: 13px; line-height: 16px; font-weight: 600; }
+.zg-readout__delta--up { color: var(--ok); } .zg-readout__delta--down { color: var(--danger); }
+
+/* CodeBlock: steel plate in both themes */
+.zg-code { background: var(--steel); color: var(--ink-on-steel); border: var(--stroke-hair) solid var(--line); }
+.zg-code__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: var(--stroke-hair) solid #4d4d4d; }
+.zg-code__file { font-family: var(--font-mono); font-size: 13px; line-height: 16px; letter-spacing: 0.04em; color: #c7c7c7; }
+.zg-copy { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--signal); border: var(--stroke-hair) solid #7a7a7a; padding: 4px var(--space-2); cursor: pointer; border-radius: 0; }
+.zg-code pre { margin: 0; padding: var(--space-3); overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 22px; }
+.zg-code .zg-ln { display: inline-block; width: 2.5em; color: #9a9a9a; user-select: none; }
+
+/* TitleBlock: the drawing's information box */
+.zg-titleblock { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); border: var(--stroke-rule) solid var(--ink); background: var(--surface-raised); }
+.zg-titleblock__cell { padding: var(--space-2) var(--space-3); border-left: var(--stroke-hair) solid var(--line-strong); min-width: 0; }
+.zg-titleblock__cell:first-child { border-left: 0; }
+.zg-titleblock__k { display: block; font-family: var(--font-mono); font-size: 13px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); }
+.zg-titleblock__v { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.zg-titleblock__name { display: flex; align-items: center; gap: var(--space-3); }
+.zg-titleblock__name img { width: 32px; height: 32px; flex: none; }
+.zg-titleblock__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 24px; letter-spacing: 0.03em; text-transform: uppercase; }
+@media (max-width: 560px) { .zg-titleblock { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zg-titleblock__cell:first-child { grid-column: 1 / -1; } .zg-titleblock__cell { border-left: 0; border-top: var(--stroke-hair) solid var(--line-strong); } .zg-titleblock__cell:first-child { border-top: 0; } }
+
+/* Tabs */
+.zg-tabs { display: flex; gap: var(--space-1); border-bottom: var(--stroke-hair) solid var(--line-strong); overflow-x: auto; }
+.zg-tab { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; background: transparent; border: 0; color: var(--ink-muted); padding: var(--space-3) var(--space-4); cursor: pointer; box-shadow: inset 0 -4px 0 transparent; white-space: nowrap; }
+.zg-tab:hover { color: var(--ink); }
+.zg-tab[aria-selected="true"] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--signal); }
+.zg-tab[aria-selected="true"]:focus-visible { box-shadow: inset 0 -4px 0 var(--signal), var(--shadow-focus); }
+
+@media (prefers-reduced-motion: reduce) { .zg-btn { transition: none; } }
